@@ -1,0 +1,72 @@
+name: Vagas diárias
+
+on:
+  schedule:
+    - cron: "7 11 * * *"   # todo dia às 08:07 (horário de Brasília; o cron do GitHub é em UTC)
+  workflow_dispatch:        # permite rodar na hora pelo botão "Run workflow"
+
+permissions:
+  contents: write   # salvar o histórico de vagas já vistas
+  issues: write     # abrir a issue com as vagas novas (o GitHub manda e-mail)
+
+concurrency:
+  group: vagas
+  cancel-in-progress: false
+
+jobs:
+  rastrear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install pyyaml
+
+      - name: Buscar vagas
+        id: run
+        run: |
+          python tracker.py
+          echo "new=$(cat data/new_count.txt)" >> "$GITHUB_OUTPUT"
+          cat data/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Salvar histórico
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/seen.json
+          git diff --cached --quiet || git commit -m "Atualiza vagas vistas ($(date -u +%F))"
+          git push
+
+      - name: Avisar por e-mail (via issue do GitHub)
+        if: steps.run.outputs.new != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "🔔 ${{ steps.run.outputs.new }} vaga(s) nova(s) · $(TZ=America/Sao_Paulo date +%d/%m/%Y)" \
+            --body-file data/report.md \
+            --assignee "${{ github.repository_owner }}"
+
+      # Opcional: e-mail direto por SMTP, além da issue. Só roda se você
+      # cadastrar os segredos SMTP_USERNAME, SMTP_PASSWORD e EMAIL_TO (ver README).
+      - name: E-mail direto (opcional)
+        if: steps.run.outputs.new != '0' && env.SMTP_USERNAME != ''
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.SMTP_USERNAME }}
+          password: ${{ secrets.SMTP_PASSWORD }}
+          to: ${{ secrets.EMAIL_TO }}
+          from: Vagas Tracker <${{ secrets.SMTP_USERNAME }}>
+          subject: "${{ steps.run.outputs.new }} vaga(s) nova(s) de design"
+          html_body: file://data/report.md
+          convert_markdown: true
