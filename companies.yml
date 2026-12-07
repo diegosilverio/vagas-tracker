@@ -1,0 +1,60 @@
+# Empresas monitoradas. Para incluir uma nova, descubra o sistema de vagas dela
+# pelo link da página de vagas:
+#   job-boards.greenhouse.io/<slug>  ou  boards.greenhouse.io/<slug>  -> ats: greenhouse
+#   jobs.lever.co/<slug>                                             -> ats: lever
+#   jobs.ashbyhq.com/<slug>                                          -> ats: ashby
+#   apply.workable.com/<slug>                                        -> ats: workable
+#   <slug>.gupy.io                                                   -> ats: gupy
+# Campos opcionais por empresa:
+#   keywords: [...]      substitui os termos de cargo do config.yml só para esta empresa
+#   any_location: true   ignora o filtro de local para esta empresa
+
+companies:
+  # Globais remote-first
+  - {name: GitLab,        ats: greenhouse, slug: gitlab}
+  - {name: Canonical,     ats: greenhouse, slug: canonical}
+  - {name: Remote,        ats: greenhouse, slug: remote}
+  - {name: Zapier,        ats: ashby,      slug: zapier}
+  - {name: Toptal,        ats: lever,      slug: toptal}
+  - {name: PostHog,       ats: ashby,      slug: posthog}
+  - {name: Supabase,      ats: ashby,      slug: supabase}
+  - {name: Buffer,        ats: ashby,      slug: buffer}
+  - {name: Webflow,       ats: ashby,      slug: webflow}
+  - {name: Linear,        ats: ashby,      slug: linear}
+  - {name: Vercel,        ats: greenhouse, slug: vercel}
+  - {name: ElevenLabs,    ats: ashby,      slug: elevenlabs}
+  - {name: RevenueCat,    ats: ashby,      slug: revenuecat}
+  - {name: Mural,         ats: ashby,      slug: mural}
+  - {name: Ramp,          ats: ashby,      slug: ramp}
+  - {name: Twilio,        ats: greenhouse, slug: twilio}
+  - {name: Contentsquare, ats: lever,      slug: contentsquare}
+  - {name: Alpaca,        ats: greenhouse, slug: alpaca}
+  - {name: Thoropass,     ats: greenhouse, slug: thoropass}
+  - {name: Metalab,       ats: greenhouse, slug: metalab}
+  - {name: Storyblok,     ats: greenhouse, slug: storyblok}
+  - {name: Sezzle,        ats: greenhouse, slug: sezzle}
+  - {name: Loadsmart,     ats: lever,      slug: loadsmart}
+  - {name: Docplanner,    ats: ashby,      slug: docplanner}
+  - {name: Wellhub,       ats: greenhouse, slug: gympass}
+
+  # América Latina
+  - {name: Clara,         ats: greenhouse, slug: clara}
+  - {name: Addi,          ats: ashby,      slug: addi}
+  - {name: Kavak,         ats: lever,      slug: kavak}
+  - {name: Kueski,        ats: ashby,      slug: kueski}
+  - {name: Belvo,         ats: ashby,      slug: belvo}
+
+  # Brasil
+  - {name: QuintoAndar,     ats: greenhouse, slug: quintoandar}
+  - {name: VTEX,            ats: greenhouse, slug: vtex}
+  - {name: Wildlife Studios, ats: greenhouse, slug: wildlifestudios}
+  - {name: CI&T,            ats: lever,      slug: ciandt}
+  - {name: RecargaPay,      ats: workable,   slug: recargapay}
+  - {name: Asaas,           ats: gupy,       slug: asaas}
+  - {name: Creditas,        ats: gupy,       slug: creditas}
+  - {name: Zenvia,          ats: gupy,       slug: zenvia}
+  - {name: Invillia,        ats: gupy,       slug: invillia}
+
+  # Consultorias e plataformas nearshore
+  - {name: Truelogic,     ats: ashby,      slug: truelogic}
+  - {name: Wizeline,      ats: greenhouse, slug: wizeline}

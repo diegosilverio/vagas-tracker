@@ -1,0 +1,71 @@
+# Regras de filtro. Edite à vontade: o script relê este arquivo a cada execução.
+
+# CARGO: a vaga entra se o título tiver pelo menos um destes termos
+# (sem diferenciar maiúsculas; "ui" não pega "build", só a palavra "UI").
+keywords:
+  - product designer
+  - product design
+  - ux
+  - ui
+  - user experience
+  - ux research
+  - user research
+  - design system
+  - design systems
+  - design lead
+  - lead designer
+  - design manager
+  - design director
+  - head of design
+  - vp of design
+  - design ops
+  - growth designer
+
+# A vaga sai se o título tiver algum destes termos.
+exclude_keywords:
+  - intern
+  - internship
+  - estágio
+  - estagiário
+  - estagiária
+  - recruiter
+  - recruiting
+  - engineer
+
+# LOCAL (1): entra se o local citar o Brasil ou a região.
+# Quer considerar vagas abertas só para outros países da LATAM? Inclua "argentina", "mexico" etc.
+locations:
+  - brazil
+  - brasil
+  - são paulo
+  - sao paulo
+  - latam
+  - latin america
+  - america latina
+  - américa latina
+  - south america
+  - americas
+
+# LOCAL (2): também entra se for remoto "genérico"...
+remote_terms:
+  - remote
+  - remoto
+  - anywhere
+  - worldwide
+  - global
+
+# ...desde que o local não restrinja a estes países/regiões.
+exclude_locations:
+  - us
+  - usa
+  - united states
+  - north america
+  - canada
+  - europe
+  - emea
+  - uk
+  - united kingdom
+  - india
+  - apac
+  - new york
+  - san francisco
