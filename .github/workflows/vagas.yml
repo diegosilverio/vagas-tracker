@@ -42,7 +42,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/seen.json
           git diff --cached --quiet || git commit -m "Atualiza vagas vistas ($(date -u +%F))"
-          git push
+          # Se alguém deu push no main enquanto o job rodava, integra antes de enviar.
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            echo "Push falhou (tentativa $i), tentando de novo..."
+            sleep 5
+          done
+          exit 1
 
       - name: Avisar por e-mail (via issue do GitHub)
         if: steps.run.outputs.new != '0'
