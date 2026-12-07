@@ -5,6 +5,10 @@
 #   jobs.ashbyhq.com/<slug>                                          -> ats: ashby
 #   apply.workable.com/<slug>                                        -> ats: workable
 #   <slug>.gupy.io                                                   -> ats: gupy
+#   <slug>.bamboohr.com                                              -> ats: bamboohr
+#   app.nodi.global/company/<slug>                                   -> ats: nodi
+#   <slug>.inhire.app                                                -> ats: inhire
+# Deel, Automattic, Rappi, Globant, Shopify, Hotmart, Tractian, CloudWalk e FullStack Labs têm leitores próprios (ats com o nome delas).
 # Campos opcionais por empresa:
 #   keywords: [...]      substitui os termos de cargo do config.yml só para esta empresa
 #   any_location: true   ignora o filtro de local para esta empresa
@@ -36,6 +40,10 @@ companies:
   - {name: Loadsmart,     ats: lever,      slug: loadsmart}
   - {name: Docplanner,    ats: ashby,      slug: docplanner}
   - {name: Wellhub,       ats: greenhouse, slug: gympass}
+  - {name: Deel,          ats: deel,       slug: deel}
+  - {name: Automattic,    ats: automattic, slug: automattic}
+  # A Shopify publica vagas "guarda-chuva" (ex.: "Designers"), por isso tem termos próprios:
+  - {name: Shopify,       ats: shopify,    slug: shopify, keywords: [designers, product designer, product design, ux, design lead, design manager, design director, head of design]}
 
   # América Latina
   - {name: Clara,         ats: greenhouse, slug: clara}
@@ -43,6 +51,12 @@ companies:
   - {name: Kavak,         ats: lever,      slug: kavak}
   - {name: Kueski,        ats: ashby,      slug: kueski}
   - {name: Belvo,         ats: ashby,      slug: belvo}
+  - {name: dLocal,        ats: nodi,       slug: dlocal}
+  - {name: Bitso,         ats: bamboohr,   slug: bitso}
+  - {name: Rappi,         ats: rappi,      slug: rappi}
+  - {name: Globant,       ats: globant,    slug: globant}
+  - {name: Pomelo,        ats: greenhouse, slug: careerspomelo}
+  - {name: Pomelo,        ats: greenhouse, slug: pomelocareer}
 
   # Brasil
   - {name: QuintoAndar,     ats: greenhouse, slug: quintoandar}
@@ -54,7 +68,12 @@ companies:
   - {name: Creditas,        ats: gupy,       slug: creditas}
   - {name: Zenvia,          ats: gupy,       slug: zenvia}
   - {name: Invillia,        ats: gupy,       slug: invillia}
+  - {name: Hotmart,         ats: hotmart,    slug: hotmart}
+  - {name: Tractian,        ats: tractian,   slug: tractian}
+  - {name: Nuvemshop,       ats: inhire,     slug: nuvemshop-tiendanube}
+  - {name: CloudWalk,       ats: cloudwalk,  slug: cloudwalk}
 
   # Consultorias e plataformas nearshore
   - {name: Truelogic,     ats: ashby,      slug: truelogic}
   - {name: Wizeline,      ats: greenhouse, slug: wizeline}
+  - {name: FullStack Labs, ats: fullstack,  slug: fullstack}
